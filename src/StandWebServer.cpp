@@ -239,7 +239,8 @@ void handleCors() {
   }
 void handleLocalOTA_Handler() {
     String serverValue = HTTP.arg("server");
-    upgrade_firmware(3,serverValue);
+    int type = HTTP.hasArg("type") ? HTTP.arg("type").toInt() : 3;
+    upgrade_firmware(type,serverValue);
 }
 
 #ifdef ESP32
